@@ -1,0 +1,29 @@
+# Keil 编译产物
+Objects/
+Listings/
+*.axf
+*.hex
+*.o
+*.d
+*.crf
+*.lnp
+*.htm
+*.map
+*.bak
+*.sfr
+*.dep
+EventRecorderStub.scvd
+
+# Keil 个人配置
+DebugConfig/
+*.uvguix.*
+*.uvoptx
+
+
+# VS Code 个人配置
+.vscode/
+
+
+# 系统文件
+Thumbs.db
+Desktop.ini
