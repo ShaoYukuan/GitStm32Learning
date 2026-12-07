@@ -8,16 +8,22 @@
 
 #include "stm32f4xx.h"
 #include "usart.h"
-
+#include "delay.h"
 
 int main(void)
 {
 	
 	Usart1_Init(921600);
-	U1_printf("%x\r\n",0x30);
+	delay_init();
     while(1)
 	{
-		//接收数据测试:队列非空则取一帧
+		delay_ms(1000);
+		U1_printf("Hello World!\r\n");
+	}
+}
+
+/**
+ * //接收数据测试:队列非空则取一帧
     if(U1_RxCB.URxDataOUT != U1_RxCB.URxDataIN)
     {
       //起始偏移和长度都来自中断记录
@@ -38,5 +44,4 @@ int main(void)
         U1_RxCB.URxDataOUT = &U1_RxCB.URxDataPtr[0];
       }
     }
-	}
-}
+ */
