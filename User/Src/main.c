@@ -1,7 +1,7 @@
 /**
   ******************************************************************************
   * @file    main.c
-  * @brief   STM32F407ZGT6 + ST 标准外设库(StdPeriph V1.4.0) 最小工程
+  * @brief   STM32F407ZGT6 + ST 标准外设库(StdPeriph V1.4.0) 工程
   *
   ******************************************************************************
   */
@@ -9,16 +9,31 @@
 #include "stm32f4xx.h"
 #include "usart.h"
 #include "delay.h"
+#include "AT24C02.h"
+#include "i2c.h"
 
 int main(void)
 {
-	
+	Soft_I2C_Init();
 	Usart1_Init(921600);
 	delay_init();
+	uint8_t Buff[8] = {0,1,2,3,4,5,6,7};
+	uint8_t buff[256] = 0;
+  for(int j = 0;j < 32;j ++)
+  {
+     AT24C02_WritePage(8 * j,Buff);
+     delay_ms(5);
+  }
+ 
+
+  AT24C02_ReadData(0,buff,256);
+  for(int i = 0; i < 256; i++)
+  {
+    U1_printf("addr:0x%02X = 0x%02X\r\n", i, buff[i]);
+  }
     while(1)
 	{
-		delay_ms(1000);
-		U1_printf("Hello World!\r\n");
+		
 	}
 }
 

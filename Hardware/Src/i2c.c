@@ -90,6 +90,7 @@ uint8_t I2C_ReadByte(uint8_t ack)
     delay_us(5);
     I2C_SCL_L;
     delay_us(5);
+    I2C_SDA_H; //释放SDA线
   }
   else
   {
