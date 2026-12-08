@@ -616,6 +616,26 @@
               <FileType>5</FileType>
               <FilePath>.\Hardware\Inc\AT24C02.h</FilePath>
             </File>
+            <File>
+              <FileName>SPI.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Hardware\Src\SPI.c</FilePath>
+            </File>
+            <File>
+              <FileName>SPI.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Hardware\Inc\SPI.h</FilePath>
+            </File>
+            <File>
+              <FileName>W25Q128.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Hardware\Src\W25Q128.c</FilePath>
+            </File>
+            <File>
+              <FileName>W25Q128.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Hardware\Inc\W25Q128.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

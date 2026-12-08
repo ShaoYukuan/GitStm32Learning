@@ -11,27 +11,48 @@
 #include "delay.h"
 #include "AT24C02.h"
 #include "i2c.h"
+#include "SPI.h"
+#include "W25Q128.h"
 
 int main(void)
 {
 	Soft_I2C_Init();
+  W25Q128_Init();
 	Usart1_Init(921600);
 	delay_init();
-	uint8_t Buff[8] = {0,1,2,3,4,5,6,7};
-	uint8_t buff[256] = 0;
-  for(int j = 0;j < 32;j ++)
-  {
-     AT24C02_WritePage(8 * j,Buff);
-     delay_ms(5);
-  }
- 
+	
 
-  AT24C02_ReadData(0,buff,256);
-  for(int i = 0; i < 256; i++)
+  //W25Q128功能测试
+  W25Q128_Erase64K(0);
+
+  uint8_t wdata[256];
+  uint8_t rdata[256];
+
+//  //写入数据
+//  for(int i = 0;i < 256;i ++)
+//  {
+//    for(int j = 0;j < 256;j ++)
+//    {
+//      wdata[j] = i;
+//    }
+//    W25Q128_PageWrite(wdata,i); 
+//  }
+//  delay_ms(50);
+  //读取数据
+  for(int i = 0;i < 256;i ++)
   {
-    U1_printf("addr:0x%02X = 0x%02X\r\n", i, buff[i]);
+    W25Q128_Read(rdata,i * 256,256);
+    for(int j = 0;j < 256;j ++)
+    {
+     U1_printf("addr:%d = num:0x%x\r\n",i,rdata[j]);
+    }
+
   }
-    while(1)
+  
+
+
+
+	 while(1)
 	{
 		
 	}
@@ -60,3 +81,23 @@ int main(void)
       }
     }
  */
+
+ //AT24C02写入读出测试
+/*uint8_t Buff[8] = {0,1,2,3,4,5,6,7};
+	uint8_t buff[256] = 0;
+  for(int j = 0;j < 32;j ++)
+  {
+     AT24C02_WritePage(8 * j,Buff);
+     delay_ms(5);
+  }
+ 
+
+  AT24C02_ReadData(0,buff,256);
+  for(int i = 0; i < 256; i++)
+  {
+    U1_printf("addr:0x%02X = 0x%02X\r\n", i, buff[i]);
+  }
+  */
+
+
+
