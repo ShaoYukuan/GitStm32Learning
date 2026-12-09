@@ -13,7 +13,9 @@
 #include "i2c.h"
 #include "SPI.h"
 #include "W25Q128.h"
+#include "Flash.h"
 
+uint32_t wbuff[16*1024];
 int main(void)
 {
 	Soft_I2C_Init();
@@ -21,37 +23,19 @@ int main(void)
 	Usart1_Init(921600);
 	delay_init();
 	
-
-  //W25Q128功能测试
-  W25Q128_Erase64K(0);
-
-  uint8_t wdata[256];
-  uint8_t rdata[256];
-
-//  //写入数据
-//  for(int i = 0;i < 256;i ++)
-//  {
-//    for(int j = 0;j < 256;j ++)
-//    {
-//      wdata[j] = i;
-//    }
-//    W25Q128_PageWrite(wdata,i); 
-//  }
-//  delay_ms(50);
-  //读取数据
-  for(int i = 0;i < 256;i ++)
-  {
-    W25Q128_Read(rdata,i * 256,256);
-    for(int j = 0;j < 256;j ++)
-    {
-     U1_printf("addr:%d = num:0x%x\r\n",i,rdata[j]);
-    }
-
-  }
   
+  for(int i = 0;i < 16*1024;i ++)
+  {
+    wbuff[i] = 0x12345678;
+  }
+  F407_EraseFlash(FLASH_Sector_4);
 
+//  F4087_WriteFlash(0x08010000,wbuff,64*1024);
 
-
+  for(int j = 0;j < 16;j ++)
+  {
+    U1_printf("0x%x\r\n",*(uint32_t *)(0x08010000 + (j * 4)));
+  }
 	 while(1)
 	{
 		
@@ -99,5 +83,31 @@ int main(void)
   }
   */
 
+  /*W25Q128功能测试
+  W25Q128_Erase64K(0);
 
+  uint8_t wdata[256];
+  uint8_t rdata[256];
 
+  //写入数据
+  for(int i = 0;i < 256;i ++)
+  {
+    for(int j = 0;j < 256;j ++)
+    {
+      wdata[j] = i;
+    }
+    W25Q128_PageWrite(wdata,i); 
+  }
+  delay_ms(50);
+  //读取数据
+  for(int i = 0;i < 256;i ++)
+  {
+    W25Q128_Read(rdata,i * 256,256);
+    for(int j = 0;j < 256;j ++)
+    {
+     U1_printf("addr:%d = num:0x%x\r\n",i,rdata[j]);
+    }
+
+  }
+
+*/

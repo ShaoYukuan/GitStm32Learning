@@ -636,6 +636,16 @@
               <FileType>5</FileType>
               <FilePath>.\Hardware\Inc\W25Q128.h</FilePath>
             </File>
+            <File>
+              <FileName>Flash.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Hardware\Src\Flash.c</FilePath>
+            </File>
+            <File>
+              <FileName>Flash.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Hardware\Inc\Flash.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
