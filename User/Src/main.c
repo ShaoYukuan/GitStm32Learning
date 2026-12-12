@@ -12,7 +12,7 @@
 
 int main(void)
 {
-	
+	__enable_irq();
 	Usart1_Init(921600);
 	U1_printf("%x\r\n",0x30);
     while(1)
