@@ -20,7 +20,7 @@
 #define F407_A_SECTOR_START   FLASH_Sector_4
 #define F407_A_SECTOR_END     FLASH_Sector_11
 
-#define OTA_SET_FLAG 0x03020100
+#define OTA_SET_FLAG 0x66666666
 
 typedef struct 
 {
