@@ -7,4 +7,5 @@
 uint8_t AT24C02_WriteByte(uint8_t address,uint8_t Wdata);
 uint8_t AT24C02_WritePage(uint8_t address,uint8_t *Wdata);
 uint8_t AT24C02_ReadData(uint8_t address,uint8_t *Rdata,uint16_t len);
+void AT24C02_ReadOTAInfo(void);
 #endif

@@ -14,28 +14,36 @@
 #include "SPI.h"
 #include "W25Q128.h"
 #include "Flash.h"
+#include "main.h"
+#include "bootloder.h"
 
-uint32_t wbuff[16*1024];
+OTA_InfoCB OTA_Info;
+//uint32_t wbuff[16*1024];
+
 int main(void)
 {
 	Soft_I2C_Init();
   W25Q128_Init();
 	Usart1_Init(921600);
 	delay_init();
-	
   
-  for(int i = 0;i < 16*1024;i ++)
+   //AT24C02写入读出测试
+    uint8_t Buff[8] = {0,1,2,3,4,5,6,7};
+	uint8_t buff[256] = 0;
+  for(int j = 0;j < 32;j ++)
   {
-    wbuff[i] = 0x12345678;
+     AT24C02_WritePage(8 * j,Buff);
+     delay_ms(5);
   }
-  F407_EraseFlash(FLASH_Sector_4);
+ 
 
-//  F4087_WriteFlash(0x08010000,wbuff,64*1024);
-
-  for(int j = 0;j < 16;j ++)
+  AT24C02_ReadData(0,buff,256);
+  for(int i = 0; i < 4; i++)
   {
-    U1_printf("0x%x\r\n",*(uint32_t *)(0x08010000 + (j * 4)));
+    U1_printf("addr:0x%02X = 0x%02X\r\n", i, buff[i]);
   }
+  AT24C02_ReadOTAInfo();
+  Bootloder_Branch();
 	 while(1)
 	{
 		
@@ -111,3 +119,20 @@ int main(void)
   }
 
 */
+/*F407Flash擦，写，读测试
+for(int i = 0;i < 16*1024;i ++)
+  {
+    wbuff[i] = 0x12345678;
+  }
+  F407_EraseFlash(FLASH_Sector_4);
+
+//  F4087_WriteFlash(0x08010000,wbuff,64*1024);
+
+  for(int j = 0;j < 16;j ++)
+  {
+    U1_printf("0x%x\r\n",*(uint32_t *)(0x08010000 + (j * 4)));
+  }
+  */
+
+
+

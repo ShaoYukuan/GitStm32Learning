@@ -646,6 +646,16 @@
               <FileType>5</FileType>
               <FilePath>.\Hardware\Inc\Flash.h</FilePath>
             </File>
+            <File>
+              <FileName>bootloder.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Hardware\Inc\bootloder.h</FilePath>
+            </File>
+            <File>
+              <FileName>bootloder.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Hardware\Src\bootloder.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -655,6 +665,11 @@
               <FileName>main.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\User\Src\main.c</FilePath>
+            </File>
+            <File>
+              <FileName>main.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\User\Inc\main.h</FilePath>
             </File>
           </Files>
         </Group>

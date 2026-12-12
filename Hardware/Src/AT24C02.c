@@ -1,6 +1,8 @@
 #include "stm32f4xx.h"
 #include "AT24C02.h"
 #include "i2c.h"
+#include "string.h"
+#include "main.h"
 
 uint8_t AT24C02_WriteByte(uint8_t address,uint8_t Wdata)
 {
@@ -78,7 +80,13 @@ uint8_t AT24C02_ReadData(uint8_t address,uint8_t *Rdata,uint16_t len)
   return 0; //成功
 }
 
-
+void AT24C02_ReadOTAInfo(void)
+{
+	//清零结构体成员
+  memset(&OTA_Info,0,OTA_INFOCB_SIZE);
+  //读取OTA更新标志位到AT24C02中
+  AT24C02_ReadData(0,(uint8_t *)&OTA_Info.OTA_Flag,OTA_INFOCB_SIZE);
+}
 
 
 
