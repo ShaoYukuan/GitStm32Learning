@@ -8,7 +8,7 @@ void F407_EraseFlash(uint32_t Sector)
   FLASH_Lock();
 }
 
-void F4087_WriteFlash(uint32_t addr,uint32_t*wdata,uint32_t wnum)
+void F407_WriteFlash(uint32_t addr,uint32_t*wdata,uint32_t wnum)
 {
   FLASH_Unlock();
   while(wnum >= 4)

@@ -20,17 +20,25 @@
 #define F407_A_SECTOR_START   FLASH_Sector_4
 #define F407_A_SECTOR_END     FLASH_Sector_11
 
+#define UPDATA_A_FLAG 0x00000001        //A区更新事件标志位
 #define OTA_SET_FLAG 0x66666666
 
 typedef struct 
 {
   //OTA控制成员
   uint32_t OTA_Flag;
+  uint32_t Firelen[11]; //文件长度，0号成员固定对应OTA大小
 }OTA_InfoCB;
 
-
+typedef struct 
+{
+  uint8_t UpDataBuff[1024]; //固件搬运缓冲大小
+  uint32_t W25Q128_BlockNum;  //固件在W25Q128中块号
+}UpDataA_CB;
 
 
 extern OTA_InfoCB OTA_Info;
+extern UpDataA_CB UpDataA;
+extern uint32_t BootLoderStatusFlag;
 #define OTA_INFOCB_SIZE sizeof(OTA_InfoCB)
 #endif

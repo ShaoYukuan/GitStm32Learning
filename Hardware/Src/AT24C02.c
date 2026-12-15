@@ -3,6 +3,7 @@
 #include "i2c.h"
 #include "string.h"
 #include "main.h"
+#include "delay.h"
 
 uint8_t AT24C02_WriteByte(uint8_t address,uint8_t Wdata)
 {
@@ -86,6 +87,17 @@ void AT24C02_ReadOTAInfo(void)
   memset(&OTA_Info,0,OTA_INFOCB_SIZE);
   //读取OTA更新标志位到AT24C02中
   AT24C02_ReadData(0,(uint8_t *)&OTA_Info.OTA_Flag,OTA_INFOCB_SIZE);
+}
+
+void AT24C02_WriteOTAInfo(void)
+{
+	 uint8_t *wptr;
+    wptr = (uint8_t *)&OTA_Info;
+    for(int i = 0;i < OTA_INFOCB_SIZE / 8;i ++)
+    {
+      AT24C02_WritePage(i*8,wptr + i*8);
+      delay_ms(5);
+    }
 }
 
 

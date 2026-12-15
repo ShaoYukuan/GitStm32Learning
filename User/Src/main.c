@@ -18,6 +18,8 @@
 #include "bootloder.h"
 
 OTA_InfoCB OTA_Info;
+UpDataA_CB UpDataA;
+uint32_t BootLoderStatusFlag;
 //uint32_t wbuff[16*1024];
 
 int main(void)
@@ -27,26 +29,47 @@ int main(void)
 	Usart1_Init(921600);
 	delay_init();
   
-   //AT24C02写入读出测试
-    uint8_t Buff[8] = {0,1,2,3,4,5,6,7};
-	uint8_t buff[256] = 0;
-  for(int j = 0;j < 32;j ++)
-  {
-     AT24C02_WritePage(8 * j,Buff);
-     delay_ms(5);
-  }
  
-
-  AT24C02_ReadData(0,buff,256);
-  for(int i = 0; i < 4; i++)
-  {
-    U1_printf("addr:0x%02X = 0x%02X\r\n", i, buff[i]);
-  }
   AT24C02_ReadOTAInfo();
+  
   Bootloder_Branch();
 	 while(1)
 	{
-		
+		if(BootLoderStatusFlag & UPDATA_A_FLAG)
+    {
+      //更新A区
+      U1_printf("len:%d\r\n",OTA_Info.Firelen[UpDataA.W25Q128_BlockNum]);
+      if(OTA_Info.Firelen[UpDataA.W25Q128_BlockNum] % 4 == 0)
+      {
+        for(uint32_t sector = FLASH_Sector_4; sector <= FLASH_Sector_11; sector += 0x8)
+        {
+            F407_EraseFlash(sector);
+        }
+        int i;
+        for( i = 0;i < OTA_Info.Firelen[UpDataA.W25Q128_BlockNum] / 1024;i ++)
+        {
+          W25Q128_Read(UpDataA.UpDataBuff,UpDataA.W25Q128_BlockNum *64 *1024 +i *1024,1024);
+          F407_WriteFlash(F407_A_SADDR + i*1024,(uint32_t *)UpDataA.UpDataBuff,1024);
+        }
+        if(OTA_Info.Firelen[UpDataA.W25Q128_BlockNum] % 1024 != 0)
+        {
+          W25Q128_Read(UpDataA.UpDataBuff,UpDataA.W25Q128_BlockNum *64 *1024 +i *1024,OTA_Info.Firelen[UpDataA.W25Q128_BlockNum] % 1024);
+          F407_WriteFlash(F407_A_SADDR + i*1024,(uint32_t *)UpDataA.UpDataBuff,OTA_Info.Firelen[UpDataA.W25Q128_BlockNum] % 1024); 
+        }
+        if(UpDataA.W25Q128_BlockNum == 0)
+        {
+          OTA_Info.OTA_Flag = 0;
+          AT24C02_WriteOTAInfo();
+        }
+        NVIC_SystemReset();
+      }
+      else
+      {
+        U1_printf("len error!\r\n");
+        //清空标志位
+        BootLoderStatusFlag &= ~UPDATA_A_FLAG;
+      }
+    }
 	}
 }
 

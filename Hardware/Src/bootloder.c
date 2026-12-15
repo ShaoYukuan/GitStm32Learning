@@ -10,6 +10,8 @@ void Bootloder_Branch(void)
   if(OTA_Info.OTA_Flag == OTA_SET_FLAG)
   {
     U1_printf("OTA_SET\r\n");
+    BootLoderStatusFlag |= UPDATA_A_FLAG;
+    UpDataA.W25Q128_BlockNum = 0;
   }
   else
   {
