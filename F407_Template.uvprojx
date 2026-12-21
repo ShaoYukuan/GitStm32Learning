@@ -647,14 +647,14 @@
               <FilePath>.\Hardware\Inc\Flash.h</FilePath>
             </File>
             <File>
-              <FileName>bootloder.h</FileName>
+              <FileName>bootloader.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Hardware\Inc\bootloder.h</FilePath>
+              <FilePath>.\Hardware\Inc\bootloader.h</FilePath>
             </File>
             <File>
-              <FileName>bootloder.c</FileName>
+              <FileName>bootloader.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Hardware\Src\bootloder.c</FilePath>
+              <FilePath>.\Hardware\Src\bootloader.c</FilePath>
             </File>
           </Files>
         </Group>

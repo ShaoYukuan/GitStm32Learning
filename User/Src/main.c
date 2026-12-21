@@ -15,7 +15,7 @@
 #include "W25Q128.h"
 #include "Flash.h"
 #include "main.h"
-#include "bootloder.h"
+#include "bootloader.h"
 
 OTA_InfoCB OTA_Info;
 UpDataA_CB UpDataA;
@@ -25,17 +25,63 @@ uint32_t BootLoderStatusFlag;
 int main(void)
 {
 	Soft_I2C_Init();
-  W25Q128_Init();
 	Usart1_Init(921600);
 	delay_init();
-  
+  W25Q128_Init();
  
-  AT24C02_ReadOTAInfo();
-  
-  Bootloder_Branch();
+  AT24C02_ReadOTAInfo();  //从24C02中读取OTA_Info结构体
+  U1_printf("OTA_Flag:0x%08X\r\n", OTA_Info.OTA_Flag); //获取当前OTA_Flag标志位状态
+  Bootloader_Branch();    //分支判断
 	 while(1)
 	{
-		if(BootLoderStatusFlag & UPDATA_A_FLAG)
+    if(U1_RxCB.URxDataOUT != U1_RxCB.URxDataIN)
+    {
+      //起始偏移和长度都来自中断记录
+      uint16_t start = U1_RxCB.URxDataOUT->start;
+      uint16_t len   = U1_RxCB.URxDataOUT->len;
+      
+      uint8_t cmd[133];
+      uint16_t i, n;
+
+      if(BootLoderStatusFlag & IAP_XMODEM_DATA_FLAG)
+      {
+          n = (len > 133) ? 133 : len;     // XMODEM 整帧
+      }
+      else if(BootLoderStatusFlag & IAP_SETVERSION_FLAG)
+      {
+		  n = (len > 20) ? 20 : len;		// 版本号帧，上限 20
+      }
+      else 
+      {
+          n = (len < 8) ? len : 8;          // 命令行
+      }
+      for(i = 0; i < n; i++)
+      {
+          cmd[i] = U1_RxBuff[(start + i) % U1_RX_Size];
+      }
+      BootLoader_Event(cmd, n);
+
+      //out指针指向下一个缓存区间
+      U1_RxCB.URxDataOUT++;
+      //判断是否越界
+      if(U1_RxCB.URxDataOUT >= U1_RxCB.URxDataEND)
+      {
+        U1_RxCB.URxDataOUT = &U1_RxCB.URxDataPtr[0];
+      }
+    }
+
+    if(BootLoderStatusFlag & IAP_XMODEM_C_FLAG)
+    {
+      delay_ms(10);
+      if(UpDataA.XmodemTimeout >= 100)
+      {
+        U1_printf("C");
+        UpDataA.XmodemTimeout = 0;
+      }
+      UpDataA.XmodemTimeout ++;
+    }
+    
+  if(BootLoderStatusFlag & UPDATA_A_FLAG)
     {
       //更新A区
       U1_printf("len:%d\r\n",OTA_Info.Firelen[UpDataA.W25Q128_BlockNum]);
@@ -61,6 +107,7 @@ int main(void)
           OTA_Info.OTA_Flag = 0;
           AT24C02_WriteOTAInfo();
         }
+        U1_printf("A区更新完毕！\r\n");
         NVIC_SystemReset();
       }
       else
@@ -156,6 +203,4 @@ for(int i = 0;i < 16*1024;i ++)
     U1_printf("0x%x\r\n",*(uint32_t *)(0x08010000 + (j * 4)));
   }
   */
-
-
 
